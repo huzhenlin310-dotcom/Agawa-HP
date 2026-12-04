@@ -11,7 +11,8 @@
     "title": "阿川 ",
     "subtitle": "删除我一生中任何一个瞬间，\n我都不能成为今天的自己",
     "intro": "欢迎访问HUZHENLIN（阿川）的个人网站\n",
-    "featuredWorksTitle": "精选作品"
+    "featuredWorksTitle": "精选作品",
+    "featuredWorkIds": ["human-ai-cocreation", "jaist-shuttle-next", "sakura-festival-website"]
   },
   "about": {
     "title": "关于我",

@@ -1,5 +1,5 @@
 const SUPPORTED_LANGS = ["zh", "en", "ja"];
-const DATA_VERSION = "works-cocreation-demo-20261204";
+const DATA_VERSION = "home-cocreation-demo-20261204";
 const PAGE = document.body.dataset.page || "home";
 const ARTICLE_LANG = document.body.dataset.articleLang;
 const PRIVATE_BLOG_PASSWORD_HASH = "8e0c19142ee61342e1f8b09a6fccbcf5867db1542444474ed37ad11bd08eb062";
@@ -385,9 +385,17 @@ function postRow(post, index, data) {
 function renderHome(data) {
   const works = $("[data-home-projects]");
   if (works) {
-    works.replaceChildren(...data.works.slice(0, 3).map((work, index) => {
+    const featured = Array.isArray(data.home.featuredWorkIds)
+      ? data.home.featuredWorkIds.map((id) => data.works.find((work) => work.id === id)).filter(Boolean)
+      : data.works.slice(0, 3);
+    works.replaceChildren(...featured.map((work, index) => {
       const card = createEl("a", "work-card");
-      card.href = `works.html#${work.id}`;
+      const demoLink = work.action === "demo" ? work.links?.[0] : null;
+      card.href = demoLink ? demoLink.url : `works.html#${work.id}`;
+      if (demoLink) {
+        card.target = "_blank";
+        card.rel = "noreferrer";
+      }
       const figure = createEl("figure", "work-card__figure");
       const img = createEl("img");
       img.src = work.image;
@@ -396,10 +404,16 @@ function renderHome(data) {
       img.decoding = "async";
       figure.append(img);
       card.append(figure);
-      card.append(createEl("span", "work-card__no", `No. ${String(index + 1).padStart(2, "0")} / ${work.year}`));
+      card.append(createEl("span", "work-card__no", `No. ${String(index + 1).padStart(2, "0")}${work.year ? ` / ${work.year}` : ""}`));
       card.append(createEl("h3", "work-card__title", work.title));
       card.append(createEl("p", "work-card__summary", work.summary));
-      card.append(createEl("span", "work-card__cta", `${data.nav.works} →`));
+      if (demoLink && work.demoNote) {
+        const note = createEl("p", "work-card__summary", work.demoNote);
+        note.id = `featured-${work.id}-note`;
+        card.setAttribute("aria-describedby", note.id);
+        card.append(note);
+      }
+      card.append(createEl("span", "work-card__cta", demoLink ? `${demoLink.label} ↗` : `${data.nav.works} →`));
       return card;
     }));
   }
