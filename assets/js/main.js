@@ -1,5 +1,5 @@
 const SUPPORTED_LANGS = ["zh", "en", "ja"];
-const DATA_VERSION = "works-cocreation-20261204";
+const DATA_VERSION = "works-cocreation-demo-20261204";
 const PAGE = document.body.dataset.page || "home";
 const ARTICLE_LANG = document.body.dataset.articleLang;
 const PRIVATE_BLOG_PASSWORD_HASH = "8e0c19142ee61342e1f8b09a6fccbcf5867db1542444474ed37ad11bd08eb062";
@@ -427,6 +427,7 @@ function renderWorks(data) {
       link.append(createEl("span", "index-card__no", String(i + 1).padStart(2, "0")));
       link.append(createEl("span", "", work.title));
       const action = !work.links?.length ? data.ui.works.viewIntro
+        : work.action === "demo" ? work.links[0].label
         : work.action === "site" ? data.ui.works.openSite : data.ui.works.openApp;
       link.append(createEl("span", "index-card__type", action));
       li.append(link);
@@ -463,15 +464,21 @@ function renderWorks(data) {
       action.href = link.url;
       action.target = "_blank";
       action.rel = "noreferrer";
-      action.append(createEl("span", "", linkIndex === 0
+      action.append(createEl("span", "", linkIndex === 0 && work.action !== "demo"
         ? work.action === "site" ? data.ui.works.openSite : data.ui.works.openApp
         : link.label));
       action.append(createEl("span", "", "↗"));
       action.setAttribute("aria-label", `${action.textContent.replace("↗", "").trim()} · ${work.title}（${data.ui.a11y.opensExternal}）`);
+      if (work.demoNote) action.setAttribute("aria-describedby", `${work.id}-demo-note`);
       actions.append(action);
     }
     if (actions.childElementCount) {
       copy.append(actions);
+      if (work.demoNote) {
+        const note = createEl("p", "work-row__note", work.demoNote);
+        note.id = `${work.id}-demo-note`;
+        copy.append(note);
+      }
       copy.append(createEl("p", "work-row__note", data.ui.works.externalNote));
     }
 

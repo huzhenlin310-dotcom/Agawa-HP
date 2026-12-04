@@ -128,7 +128,14 @@
       "body": "Participants write down ideas in response to a design prompt, then view, compare, and evaluate candidate proposals within the platform.",
       "caption": "An illustration of generating, comparing, and evaluating ideas",
       "image": "assets/images/work-human-ai-cocreation.svg",
-      "links": []
+      "links": [
+        {
+          "label": "Try the demo",
+          "url": "https://portfolio-cocreation-demo-production.up.railway.app/"
+        }
+      ],
+      "action": "demo",
+      "demoNote": "100 total demo slots · Japanese interface · Simulated AI"
     }
   ],
   "blog": {

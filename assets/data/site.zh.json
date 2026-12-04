@@ -128,7 +128,14 @@
       "body": "体验者会围绕一个设计题目写下想法，并在系统中查看、比较和评价候选方案。",
       "caption": "构思、比较与评价的流程示意",
       "image": "assets/images/work-human-ai-cocreation.svg",
-      "links": []
+      "links": [
+        {
+          "label": "体验演示",
+          "url": "https://portfolio-cocreation-demo-production.up.railway.app/"
+        }
+      ],
+      "action": "demo",
+      "demoNote": "共 100 个体验名额 · 日语界面 · 模拟 AI"
     }
   ],
   "blog": {

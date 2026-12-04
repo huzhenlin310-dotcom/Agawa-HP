@@ -128,7 +128,14 @@
       "body": "体験者はデザイン課題に沿ってアイデアを書き、システム内で候補案を閲覧・比較・評価します。",
       "caption": "アイデアの発想・比較・評価の流れを示す図",
       "image": "assets/images/work-human-ai-cocreation.svg",
-      "links": []
+      "links": [
+        {
+          "label": "デモを体験",
+          "url": "https://portfolio-cocreation-demo-production.up.railway.app/"
+        }
+      ],
+      "action": "demo",
+      "demoNote": "全100名分の体験枠 · 日本語UI · 模擬AI"
     }
   ],
   "blog": {
