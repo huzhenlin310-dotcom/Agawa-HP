@@ -1,5 +1,5 @@
 const SUPPORTED_LANGS = ["zh", "en", "ja"];
-const DATA_VERSION = "ux-20261103";
+const DATA_VERSION = "works-todo-20261204";
 const PAGE = document.body.dataset.page || "home";
 const ARTICLE_LANG = document.body.dataset.articleLang;
 const PRIVATE_BLOG_PASSWORD_HASH = "8e0c19142ee61342e1f8b09a6fccbcf5867db1542444474ed37ad11bd08eb062";
@@ -457,13 +457,14 @@ function renderWorks(data) {
     if (work.credits) copy.append(createEl("p", "work-row__credits", work.credits));
 
     const actions = createEl("div", "work-row__actions");
-    const link = work.links?.[0];
-    if (link) {
-      const action = createEl("a", "btn btn--solid");
+    for (const [linkIndex, link] of (work.links || []).entries()) {
+      const action = createEl("a", linkIndex === 0 ? "btn btn--solid" : "btn");
       action.href = link.url;
       action.target = "_blank";
       action.rel = "noreferrer";
-      action.append(createEl("span", "", work.action === "site" ? data.ui.works.openSite : data.ui.works.openApp));
+      action.append(createEl("span", "", linkIndex === 0
+        ? work.action === "site" ? data.ui.works.openSite : data.ui.works.openApp
+        : link.label));
       action.append(createEl("span", "", "↗"));
       action.setAttribute("aria-label", `${action.textContent.replace("↗", "").trim()} · ${work.title}（${data.ui.a11y.opensExternal}）`);
       actions.append(action);
@@ -700,7 +701,11 @@ async function switchLanguage(lang) {
     if (!ARTICLE_LANG) {
       const params = new URLSearchParams(location.search);
       params.set("lang", nextLang);
-      history.replaceState(history.state, "", `${location.pathname}?${params.toString()}`);
+      history.replaceState(history.state, "", `${location.pathname}?${params.toString()}${location.hash}`);
+      if (PAGE === "works" && location.hash) {
+        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) window.requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+      }
     }
   } finally {
     if (requestId === languageSwitchId) {

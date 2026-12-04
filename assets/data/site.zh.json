@@ -98,6 +98,27 @@
         }
       ],
       "action": "site"
+    },
+    {
+      "id": "todo-pwa",
+      "title": "待办",
+      "year": "v1.4.0",
+      "medium": "可安装 PWA / 离线使用 / 待办与长期目标",
+      "summary": "一款可以离线使用的可安装网页应用，把日常待办、长期目标和暂时还没想好怎么做的点子放在一起。",
+      "image": "assets/images/work-todo-pwa.png",
+      "caption": "「待办」应用图标",
+      "body": "随手记下待办，用红、紫、黄、蓝、白五种颜色从高到低区分重要度。待办保持完成状态满 24 小时后自动归档，重新打开应用时会补处理到期记录。长期目标可以拆成子待办，统计页展示最近 7 天的完成记录和各目标进度。「想法种子」支持多行记录与五色重要度，可随时在种子、幼苗、成年向日葵、枯萎四个状态间切换。数据保存在本地，支持离线使用；备份导入和导出也包含想法。",
+      "links": [
+        {
+          "label": "打开应用",
+          "url": "https://huzhenlin310-dotcom.github.io/todo-pwa/"
+        },
+        {
+          "label": "查看源码",
+          "url": "https://github.com/huzhenlin310-dotcom/todo-pwa"
+        }
+      ],
+      "action": "app"
     }
   ],
   "blog": {

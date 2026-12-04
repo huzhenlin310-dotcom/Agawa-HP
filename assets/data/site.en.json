@@ -98,6 +98,27 @@
         }
       ],
       "action": "site"
+    },
+    {
+      "id": "todo-pwa",
+      "title": "待办 · To-do",
+      "year": "v1.4.0",
+      "medium": "Installable PWA / Offline use / Tasks and long-term goals",
+      "summary": "An installable web app that works offline, bringing together everyday tasks, long-term goals, and ideas you are not yet sure how to pursue.",
+      "image": "assets/images/work-todo-pwa.png",
+      "caption": "待办 app icon",
+      "body": "Capture tasks quickly and rank their importance from highest to lowest with red, purple, yellow, blue, and white. Tasks are automatically archived once they have remained completed for 24 hours; reopening the app also processes any records due for archiving. Break long-term goals into subtasks, and use statistics to see completions over the past 7 days and progress toward each goal. The “Idea seeds” feature supports multiline notes and the same five importance colors, with free switching between Seed, Seedling, Mature sunflower, and Withered. Data stays on your device, works offline, and can be backed up through import and export, including your ideas.",
+      "links": [
+        {
+          "label": "Open app",
+          "url": "https://huzhenlin310-dotcom.github.io/todo-pwa/"
+        },
+        {
+          "label": "View source",
+          "url": "https://github.com/huzhenlin310-dotcom/todo-pwa"
+        }
+      ],
+      "action": "app"
     }
   ],
   "blog": {
