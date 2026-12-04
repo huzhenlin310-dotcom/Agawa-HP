@@ -119,6 +119,16 @@
         }
       ],
       "action": "app"
+    },
+    {
+      "id": "human-ai-cocreation",
+      "title": "人–AI 共创实验系统",
+      "medium": "在线实验系统 / 人–AI 共创 / 创意评价",
+      "summary": "我开发了一个在线实验系统，用来研究不同的人–AI 共创流程如何影响人们构思、比较和评价创意。",
+      "body": "体验者会围绕一个设计题目写下想法，并在系统中查看、比较和评价候选方案。",
+      "caption": "构思、比较与评价的流程示意",
+      "image": "assets/images/work-human-ai-cocreation.svg",
+      "links": []
     }
   ],
   "blog": {
@@ -285,7 +295,8 @@
       "indexHint": "选择名称直接跳到项目介绍",
       "openApp": "打开应用",
       "openSite": "访问网站",
-      "externalNote": "在新标签页打开外部网站"
+      "externalNote": "在新标签页打开外部网站",
+      "viewIntro": "查看介绍"
     },
     "blog": {
       "kicker": "Web Journal",

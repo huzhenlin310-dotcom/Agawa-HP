@@ -119,6 +119,16 @@
         }
       ],
       "action": "app"
+    },
+    {
+      "id": "human-ai-cocreation",
+      "title": "Human–AI Co-Creation Experiment Platform",
+      "medium": "Online experiment platform / Human–AI co-creation / Idea evaluation",
+      "summary": "I developed an online experiment platform to study how different human–AI co-creation workflows influence the way people generate, compare, and evaluate ideas.",
+      "body": "Participants write down ideas in response to a design prompt, then view, compare, and evaluate candidate proposals within the platform.",
+      "caption": "An illustration of generating, comparing, and evaluating ideas",
+      "image": "assets/images/work-human-ai-cocreation.svg",
+      "links": []
     }
   ],
   "blog": {
@@ -285,7 +295,8 @@
       "indexHint": "Choose a name to jump to its introduction",
       "openApp": "Open the app",
       "openSite": "Visit the site",
-      "externalNote": "Opens an external site in a new tab"
+      "externalNote": "Opens an external site in a new tab",
+      "viewIntro": "View introduction"
     },
     "blog": {
       "kicker": "Web Journal",

@@ -119,6 +119,16 @@
         }
       ],
       "action": "app"
+    },
+    {
+      "id": "human-ai-cocreation",
+      "title": "人とAIの共創実験システム",
+      "medium": "オンライン実験システム / 人とAIの共創 / アイデア評価",
+      "summary": "人とAIの共創の進め方の違いが、アイデアの発想・比較・評価にどのような影響を与えるかを研究するため、オンライン実験システムを開発しました。",
+      "body": "体験者はデザイン課題に沿ってアイデアを書き、システム内で候補案を閲覧・比較・評価します。",
+      "caption": "アイデアの発想・比較・評価の流れを示す図",
+      "image": "assets/images/work-human-ai-cocreation.svg",
+      "links": []
     }
   ],
   "blog": {
@@ -285,7 +295,8 @@
       "indexHint": "名前を選ぶと紹介へ移動します",
       "openApp": "アプリを開く",
       "openSite": "サイトを見る",
-      "externalNote": "外部サイトを新しいタブで開きます"
+      "externalNote": "外部サイトを新しいタブで開きます",
+      "viewIntro": "紹介を見る"
     },
     "blog": {
       "kicker": "Web Journal",

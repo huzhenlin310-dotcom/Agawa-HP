@@ -1,5 +1,5 @@
 const SUPPORTED_LANGS = ["zh", "en", "ja"];
-const DATA_VERSION = "works-todo-20261204";
+const DATA_VERSION = "works-cocreation-20261204";
 const PAGE = document.body.dataset.page || "home";
 const ARTICLE_LANG = document.body.dataset.articleLang;
 const PRIVATE_BLOG_PASSWORD_HASH = "8e0c19142ee61342e1f8b09a6fccbcf5867db1542444474ed37ad11bd08eb062";
@@ -426,7 +426,8 @@ function renderWorks(data) {
       link.href = `#${work.id}`;
       link.append(createEl("span", "index-card__no", String(i + 1).padStart(2, "0")));
       link.append(createEl("span", "", work.title));
-      const action = work.action === "site" ? data.ui.works.openSite : data.ui.works.openApp;
+      const action = !work.links?.length ? data.ui.works.viewIntro
+        : work.action === "site" ? data.ui.works.openSite : data.ui.works.openApp;
       link.append(createEl("span", "index-card__type", action));
       li.append(link);
       return li;
@@ -449,7 +450,7 @@ function renderWorks(data) {
     figure.append(createEl("figcaption", "", work.caption));
 
     const copy = createEl("div", "work-row__copy");
-    copy.append(createEl("span", "work-row__no", `No. ${String(i + 1).padStart(2, "0")} / ${work.year}`));
+    copy.append(createEl("span", "work-row__no", `No. ${String(i + 1).padStart(2, "0")}${work.year ? ` / ${work.year}` : ""}`));
     copy.append(createEl("h2", "work-row__title", work.title));
     copy.append(createEl("p", "work-row__summary", work.summary));
     copy.append(createEl("p", "work-row__body", work.body));
@@ -469,8 +470,10 @@ function renderWorks(data) {
       action.setAttribute("aria-label", `${action.textContent.replace("↗", "").trim()} · ${work.title}（${data.ui.a11y.opensExternal}）`);
       actions.append(action);
     }
-    copy.append(actions);
-    copy.append(createEl("p", "work-row__note", data.ui.works.externalNote));
+    if (actions.childElementCount) {
+      copy.append(actions);
+      copy.append(createEl("p", "work-row__note", data.ui.works.externalNote));
+    }
 
     article.append(figure, copy);
     return article;
